@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>눈알 감지</title>
-<meta name="claude:search" content="웹캠이나 사진에서 눈동자를 찾아 동그라미로 표시하고, 눈동자 위치와 고개 방향으로 어디를 보고 있는지(왼쪽, 오른쪽, 위, 아래, 정면) 알려 주는 웹앱. 화면 위에 응시점이 점으로 움직이고 3×3 칸 중 보는 칸이 켜진다. 정면 보정 버튼과 민감도 조절이 있다. 시선 추적, 아이 트래킹, 게이즈 감지 데모.">
+<meta name="claude:search" content="웹캠이나 사진에서 눈동자를 찾아 동그라미로 표시하고, 눈 안에서 눈동자가 어디 있는지로 어디를 보고 있는지(왼쪽, 오른쪽, 위, 아래, 정면) 알려 주는 웹앱. 화면 위에 응시점이 점으로 움직이고 3×3 칸 중 보는 칸이 켜진다. 정면 보정 버튼과 민감도 조절이 있다. 시선 추적, 아이 트래킹, 게이즈 감지 데모.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -183,8 +183,9 @@ function measure(f, W, H) {
 function gaze(m) {
   const s = +$('sens').value;
   return {
-    x: clamp(-((m.eh - base.eh) * 7 + (m.yaw - base.yaw) * 3) * s),
-    y: clamp(((m.ev - base.ev) * 14 + (m.pitch - base.pitch) * 4) * s),
+    // 고개 방향은 쓰지 않고, 눈 안에서 눈동자가 어디 있는지만 봄
+    x: clamp(-(m.eh - base.eh) * 8 * s),
+    y: clamp((m.ev - base.ev) * 18 * s),
   };
 }
 const cell = g => [g.y < -0.33 ? 0 : g.y > 0.33 ? 2 : 1, g.x < -0.33 ? 0 : g.x > 0.33 ? 2 : 1];
